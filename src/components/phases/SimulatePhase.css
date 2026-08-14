@@ -1,0 +1,147 @@
+/* src/components/phases/SimulatePhase.css */
+.sim-wrap {
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 4px 14px 80px 14px;
+  box-sizing: border-box;
+}
+
+.sim-card {
+  width: 100%;
+  max-width: 960px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+  margin: auto 0;
+}
+
+.sim-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  width: 100%;
+}
+
+.sim-tab {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-md);
+  padding: 8px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: #cbd5e1;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.85rem;
+  transition: var(--transition-fast);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sim-tab:hover:not(:disabled) {
+  background: rgba(251, 176, 59, 0.18);
+  border-color: #f59e0b;
+  color: #fff;
+}
+
+.sim-tab.active {
+  background: rgba(251, 176, 59, 0.22);
+  border-color: #fbbf24;
+  color: #fcd34d;
+  box-shadow: 0 0 14px rgba(251, 176, 59, 0.3);
+}
+
+.sim-tab.done {
+  border-color: rgba(34, 197, 94, 0.4);
+}
+
+.sim-tab:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.tab-icon {
+  font-size: 1.05rem;
+}
+
+.sim-station-area {
+  width: 100%;
+}
+
+.sim-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100%;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sim-progress-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sim-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.sim-dot.active {
+  width: 20px;
+  border-radius: 10px;
+  background: #f59e0b;
+}
+
+.sim-dot.done {
+  background: #22c55e;
+}
+
+@media (max-width: 768px) {
+  .sim-wrap {
+    padding: 4px 10px 220px 10px; /* High scroll clearance for mobile */
+  }
+  .sim-card {
+    padding: 12px 10px;
+    margin: 4px auto;
+  }
+  .sim-tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .sim-tab {
+    padding: 8px 4px;
+    font-size: 0.82rem;
+  }
+  .sim-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding-bottom: 24px;
+  }
+  .sim-footer button {
+    width: 100%;
+    min-height: 48px;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sim-progress-dots {
+    justify-content: center;
+    order: -1;
+  }
+}

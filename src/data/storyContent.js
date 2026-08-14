@@ -1,0 +1,53 @@
+// src/data/storyContent.js
+// Story panels for "The Fun Fair Countdown" — Place Value Quest
+
+export const STORY_PANELS = [
+  {
+    panel: 1,
+    title: "Leo's Ticket Trouble",
+    character: "Leo",
+    characterRole: "Ticket Booth Helper",
+    characterEmoji: "👦",
+    imageBg: "linear-gradient(135deg, #1e1b4b 0%, #312e81 100%)",
+    imageEmoji: "🎟️",
+    prompt: "A friendly young cartoon boy named Leo wearing a fun fair vest standing puzzled at a glowing ticket counter displaying unspaced digits 4 7 3 8 2. Digital style, vibrant amusement park background, 16:9 aspect ratio, 1200x675.",
+    text: "Leo is running the ticket booth at the Sunnyville Fun Fair, and the old digital counter just flashed a huge number of tickets sold today — but the digits are all bunched together and Leo can't tell what it actually says! He knows it has a 4, a 7, a 3, an 8, and a 2 on the display, in that order.",
+    highlight: "🤔 What number is really on the counter?",
+  },
+  {
+    panel: 2,
+    title: "Maya Reads the Chart",
+    character: "Maya",
+    characterRole: "Place Value Expert",
+    characterEmoji: "👧",
+    imageBg: "linear-gradient(135deg, #4c1d95 0%, #701a75 100%)",
+    imageEmoji: "🔢",
+    prompt: "A smart cartoon girl named Maya holding a glowing 5-column Place Value Chart showing Ten Thousands, Thousands, Hundreds, Tens, and Ones, neatly arranging the number 47382. Educational art style, colorful carnival background, 16:9 aspect ratio, 1200x675.",
+    text: "Maya grabs a place value chart and lines up the digits under their columns — Ten Thousands, Thousands, Hundreds, Tens, Ones. \"Easy!\" she says. \"That's forty-seven thousand, three hundred eighty-two — 47,382 tickets!\"",
+    highlight: "🔢 47,382 = 40,000 + 7,000 + 300 + 80 + 2",
+  },
+  {
+    panel: 3,
+    title: "Pip Explains the Value",
+    character: "Pip the Owl",
+    characterRole: "Wise Math Guide",
+    characterEmoji: "🦉",
+    imageBg: "linear-gradient(135deg, #0f172a 0%, #1e293b 100%)",
+    imageEmoji: "🦉",
+    prompt: "A wise, cute cartoon owl named Pip wearing little spectacles perched on a wooden counter with sparkling glowing math gears, pointing with his wing to the digit 7 turning into 7000. Magical math aesthetic, 16:9 aspect ratio, 1200x675.",
+    text: "Pip the Owl swoops onto the counter. \"Here's the secret — the very same digit is worth something different depending on where it sits! That 7 isn't just 'seven' — sitting in the thousands place, it's really worth seven thousand!\"",
+    highlight: "🧩 Same digit, different spot, different value!",
+  },
+  {
+    panel: 4,
+    title: "The Big Fair Celebration",
+    character: "Leo & Maya",
+    characterRole: "Place Value Masters",
+    characterEmoji: "🎉",
+    imageBg: "linear-gradient(135deg, #14532d 0%, #065f46 100%)",
+    imageEmoji: "🏆",
+    prompt: "Leo and Maya cheering together at the fairground with Pip the Owl flying happily overhead, a giant banner reading 47,382 Tickets Sold, confetti and fireworks in the evening sky. Joyful cartoon style, 16:9 aspect ratio, 1200x675.",
+    text: "Leo beams and announces the total to the fair manager: \"47,382 tickets sold today!\" He high-fives Maya and thanks Pip. \"Now I'll always check the place value chart before reading a big number!\"",
+    highlight: "🚀 Start from the biggest place — then read the rest!",
+  },
+];

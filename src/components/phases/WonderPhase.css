@@ -1,0 +1,160 @@
+/* src/components/phases/WonderPhase.css */
+.wonder-wrap {
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 10px 16px 60px 16px;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.wonder-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.wonder-particle {
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: rgba(251, 191, 36, 0.35);
+  animation: floatUp 8s ease-in-out infinite alternate;
+}
+
+.wonder-content {
+  width: 100%;
+  max-width: 680px;
+  margin: auto 0;
+  z-index: 10;
+}
+
+.wonder-card {
+  padding: 22px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  background: rgba(24, 18, 56, 0.88);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+}
+
+.wonder-stadium-icon {
+  font-size: 2.5rem;
+  animation: bounceIn 0.8s ease;
+}
+
+.wonder-title {
+  font-size: clamp(1.8rem, 2.6vw + 0.4rem, 2.4rem);
+  color: #fff;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.wonder-number-display {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1.5px solid rgba(251, 176, 59, 0.45);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.wonder-num {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.6vw + 0.35rem, 1.45rem);
+  color: #fcd34d;
+  display: block;
+}
+
+.wonder-num-hero {
+  color: #fbbf24;
+  font-size: 1.25em;
+  font-weight: 800;
+  text-shadow: 0 0 12px rgba(251, 191, 36, 0.4);
+}
+
+.wonder-num-expand {
+  color: #93c5fd;
+  font-weight: 700;
+}
+
+.wonder-question-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+}
+
+.wonder-q {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.95);
+  line-height: 1.4;
+}
+
+.wonder-em {
+  color: #60a5fa;
+  font-weight: 800;
+}
+
+.wonder-highlight {
+  color: #fbbf24;
+  font-weight: 800;
+}
+
+.wonder-mascot-row {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 2px 0;
+}
+
+.wonder-cta-row {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.wonder-cta-btn {
+  font-size: 1.2rem;
+  padding: 12px 36px;
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.5);
+  cursor: pointer;
+}
+
+@media (max-width: 540px) {
+  .wonder-wrap {
+    padding: 6px 12px 120px 12px;
+  }
+  .wonder-content {
+    margin: 8px auto;
+  }
+  .wonder-card {
+    padding: 16px 14px;
+    gap: 10px;
+  }
+  .wonder-q {
+    font-size: 0.95rem;
+  }
+  .wonder-cta-btn {
+    font-size: 1.1rem;
+    padding: 12px 28px;
+    width: 100%;
+  }
+}

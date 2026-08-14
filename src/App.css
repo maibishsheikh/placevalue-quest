@@ -1,0 +1,163 @@
+/* ─── App Shell ─────────────────────────────────────────────────────────── */
+.app-shell {
+  width: 100%;
+  max-width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.phase-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  max-width: 100vw;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  position: relative;
+  padding-top: 96px; /* Guaranteed clearance below the fixed top navbar */
+  padding-bottom: 80px;
+  box-sizing: border-box;
+}
+
+/* ─── Header & Navigation ────────────────────────────────────────────────── */
+.app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: 100vw;
+  height: 72px;
+  z-index: 150;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, rgba(10, 10, 46, 0.96) 0%, rgba(10, 10, 46, 0.85) 75%, transparent 100%);
+}
+
+.home-btn {
+  position: absolute;
+  top: 14px;
+  left: 20px;
+  z-index: 200;
+  pointer-events: auto;
+  background: rgba(22, 18, 48, 0.92);
+  border: 1.5px solid #f59e0b;
+  color: #fbbf24;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.92rem;
+  border-radius: var(--radius-pill);
+  padding: 6px 16px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: var(--transition-fast);
+  min-height: 36px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  white-space: nowrap;
+}
+
+.home-btn:hover {
+  background: rgba(245, 158, 11, 0.25);
+  border-color: #fcd34d;
+  color: #fcd34d;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+}
+
+.home-btn:active {
+  transform: translateY(0);
+}
+
+.header-progress {
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  transform: translateX(-50%);
+  z-index: 160;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+/* ─── Responsive Adjustments & Mobile Scroll Clearance ────────────────────── */
+@media (max-width: 768px) {
+  .app-header {
+    height: 60px;
+    padding: 0 8px;
+  }
+  .home-btn {
+    top: 10px;
+    left: 8px;
+    padding: 5px 12px;
+    font-size: 0.85rem;
+    min-height: 32px;
+  }
+  .header-progress {
+    top: 10px;
+  }
+  .phase-content {
+    padding-top: 86px; /* Full clearance below navbar */
+    padding-bottom: 220px; /* Generous extra scroll padding for mobile */
+  }
+}
+
+@media (max-width: 540px) {
+  .app-header {
+    height: 54px;
+  }
+  .home-btn {
+    top: 9px;
+    left: 6px;
+    padding: 4px 8px;
+    gap: 0;
+    min-height: 30px;
+  }
+  .home-btn .home-text {
+    display: none;
+  }
+  .header-progress {
+    top: 9px;
+  }
+  .phase-content {
+    padding-top: 82px; /* Complete clearance below mobile navbar */
+    padding-bottom: 260px; /* Large extra scroll area to easily access all buttons on any phone */
+  }
+}
+
+@media (max-width: 380px) {
+  .app-header {
+    height: 50px;
+  }
+  .home-btn {
+    top: 8px;
+    left: 4px;
+    padding: 3px 6px;
+    font-size: 0.8rem;
+  }
+  .header-progress {
+    top: 8px;
+  }
+  .phase-content {
+    padding-top: 78px;
+    padding-bottom: 280px;
+  }
+}

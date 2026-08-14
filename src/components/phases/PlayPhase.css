@@ -1,0 +1,220 @@
+/* src/components/phases/PlayPhase.css */
+.play-wrap {
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 8px 16px 60px 16px;
+  box-sizing: border-box;
+  gap: 10px;
+}
+
+.play-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 720px;
+  background: rgba(22, 18, 48, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  box-sizing: border-box;
+}
+
+.play-topic-compact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topic-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.topic-icon {
+  font-size: 1.1rem;
+}
+
+.topic-mini-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #fcd34d;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  white-space: nowrap;
+}
+
+.topic-mini-btn:hover {
+  background: rgba(251, 176, 59, 0.25);
+  border-color: #f59e0b;
+}
+
+.play-hud-compact {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hud-pill-mini {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: #fcd34d;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 4px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hud-pill-mini.q-num {
+  color: #93c5fd;
+}
+
+.play-progress-line {
+  width: 100%;
+  max-width: 720px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.play-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #fbb03b, #f59e0b);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.play-question-area {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* Map Screen */
+.play-map-wrap {
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px 60px 16px;
+  box-sizing: border-box;
+}
+
+.play-map-card {
+  width: 100%;
+  max-width: 920px;
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  margin: auto 0;
+}
+
+.play-map-title {
+  color: #fff;
+  text-align: center;
+}
+
+/* Done Screen */
+.play-done-wrap {
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px 60px 16px;
+  box-sizing: border-box;
+}
+
+.play-done-card {
+  max-width: 520px;
+  width: 100%;
+  padding: 32px 28px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin: auto 0;
+}
+
+.play-done-icon {
+  font-size: 3.8rem;
+}
+
+.play-done-title {
+  color: #fff;
+}
+
+.play-done-stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+
+.stat-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-md);
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #fff;
+}
+
+.play-done-cta {
+  font-size: 1.25rem;
+  padding: 14px 34px;
+  border-radius: 18px;
+  margin-top: 6px;
+}
+
+@media (max-width: 560px) {
+  .play-wrap,
+  .play-map-wrap,
+  .play-done-wrap {
+    padding: 6px 10px 120px 10px;
+  }
+  .play-top-bar {
+    padding: 4px 8px;
+  }
+  .topic-name {
+    font-size: 0.82rem;
+  }
+  .topic-mini-btn {
+    font-size: 0.75rem;
+    padding: 3px 8px;
+  }
+  .hud-pill-mini {
+    font-size: 0.78rem;
+    padding: 2px 6px;
+  }
+}

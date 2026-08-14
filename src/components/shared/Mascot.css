@@ -1,0 +1,55 @@
+/* src/components/shared/Mascot.css */
+.mascot-bubble-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+}
+
+.mascot-avatar-circle {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fcd34d 0%, #f59e0b 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.45);
+}
+
+.size-sm .mascot-avatar-circle {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+}
+
+.mascot-emoji {
+  font-size: 1.6rem;
+}
+.size-sm .mascot-emoji {
+  font-size: 1.35rem;
+}
+
+.mascot-speech-card {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  border-radius: 18px;
+  padding: 8px 16px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.mascot-message-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: #fff;
+  line-height: 1.35;
+}
+
+@media (max-width: 480px) {
+  .mascot-message-text {
+    font-size: 0.9rem;
+  }
+}

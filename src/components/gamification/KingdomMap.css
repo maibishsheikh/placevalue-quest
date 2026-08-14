@@ -1,0 +1,122 @@
+/* src/components/gamification/KingdomMap.css */
+.kingdom-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 900px;
+  margin: 14px auto;
+  box-sizing: border-box;
+}
+
+.kingdom-district-card {
+  background: rgba(26, 20, 68, 0.75);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.kingdom-district-card:hover:not(.locked) {
+  transform: translateY(-3px);
+  border-color: rgba(251, 176, 59, 0.6);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.kingdom-district-card.current {
+  border-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+}
+
+.kingdom-district-card.completed {
+  border-color: rgba(34, 197, 94, 0.5);
+}
+
+.kingdom-district-card.locked {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.district-icon-wrap {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.district-icon {
+  font-size: 1.5rem;
+}
+
+.district-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.district-num {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.district-name {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.district-score-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.district-score-fraction {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #a7f3d0;
+}
+
+.district-status {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.district-status.active-status {
+  color: #fcd34d;
+  font-weight: 800;
+}
+
+@media (max-width: 580px) {
+  .kingdom-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .kingdom-district-card {
+    padding: 10px 12px;
+  }
+}

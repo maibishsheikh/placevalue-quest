@@ -1,22 +1,43 @@
 /* src/components/phases/StoryPhase.css */
+
+/* .phase-content (the ancestor) is a column flexbox — giving .story-wrap
+   flex: 1 1 auto + min-height: 0 hands it a real, definite height that
+   .story-container can safely size against with max-height: 100%.
+   Centering is done with `margin: auto 0` on the card itself (NOT
+   `justify-content: center` on this wrap) — justify-content: center would
+   clip an over-tall card symmetrically off BOTH edges, pushing content
+   above scrollTop 0 where it can never be scrolled into view. margin:auto
+   safely resolves to 0 when the card is taller than available space, so it
+   always starts flush at the top and nothing is ever unreachable. */
 .story-wrap {
   width: 100%;
-  min-height: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: 10px 16px 80px 16px;
+  padding: 10px 16px;
   box-sizing: border-box;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
 }
 
 .story-container {
   width: 100%;
   max-width: 900px;
-  margin: auto 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
+  margin: auto 0;
+  /* Cap the card to the space .story-wrap actually has. Content that
+     doesn't fit scrolls inside .story-scroll-body instead of pushing the
+     nav bar off-screen. */
+  max-height: 100%;
+  flex-shrink: 0;
+  box-sizing: border-box;
 }
 
 .story-progress-bar-row {
@@ -24,6 +45,7 @@
   align-items: center;
   gap: 12px;
   width: 100%;
+  flex-shrink: 0;
 }
 
 .story-track {
@@ -46,7 +68,23 @@
   font-weight: 800;
   font-size: 0.95rem;
   color: #fbbf24;
+  white-space: nowrap;
 }
+
+/* Scrollable middle region — everything that can vary in height (image +
+   text) lives in here so it never displaces the nav bar. */
+.story-scroll-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  border-radius: var(--radius-lg);
+}
+.story-scroll-body::-webkit-scrollbar { width: 4px; }
+.story-scroll-body::-webkit-scrollbar-track { background: transparent; }
+.story-scroll-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 4px; }
 
 .story-main-card {
   background: rgba(26, 20, 68, 0.82);
@@ -61,7 +99,7 @@
 
 .story-image-section {
   flex: 1.1;
-  min-height: 300px;
+  min-height: 220px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -87,7 +125,7 @@
 .story-img-fallback {
   width: 100%;
   height: 100%;
-  min-height: 280px;
+  min-height: 220px;
   padding: 20px;
   display: flex;
   flex-direction: column;
@@ -136,27 +174,30 @@
 
 .story-content-section {
   flex: 1.3;
-  padding: 24px 24px;
+  min-width: 0;
+  padding: 20px 22px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 12px;
   text-align: left;
 }
 
 .story-title {
   font-family: var(--font-display);
-  font-size: clamp(1.3rem, 1.8vw + 0.4rem, 1.8rem);
+  font-size: clamp(1.25rem, 1.8vw + 0.4rem, 1.7rem);
   font-weight: 800;
   color: #fff;
+  overflow-wrap: break-word;
 }
 
 .story-text {
   font-family: var(--font-body);
-  font-size: clamp(1rem, 1.1vw + 0.35rem, 1.25rem);
+  font-size: clamp(0.98rem, 1.1vw + 0.35rem, 1.2rem);
   font-weight: 600;
   color: rgba(255, 255, 255, 0.9);
   line-height: 1.45;
+  overflow-wrap: break-word;
 }
 
 .story-prompt-pill {
@@ -179,6 +220,7 @@
   font-weight: 700;
   font-size: 0.95rem;
   color: #fcd34d;
+  overflow-wrap: break-word;
 }
 
 .story-character-badge {
@@ -217,6 +259,9 @@
   color: rgba(255, 255, 255, 0.55);
 }
 
+/* Nav bar — a normal flex-shrink:0 item that sits after the scroll body, so
+   it is always rendered right below the visible content and never needs to
+   be scrolled into view. */
 .story-footer-nav {
   display: flex;
   align-items: center;
@@ -224,12 +269,15 @@
   width: 100%;
   gap: 12px;
   flex-wrap: wrap;
+  flex-shrink: 0;
+  padding-top: 4px;
 }
 
 .story-dots-center {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .story-nav-dot {
@@ -238,6 +286,7 @@
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.2);
   transition: all 0.3s ease;
+  flex-shrink: 0;
 }
 
 .story-nav-dot.active {
@@ -266,26 +315,30 @@
 
 @media (max-width: 768px) {
   .story-wrap {
-    padding: 6px 12px 180px 12px; /* Generous bottom scroll area on mobile */
+    padding: 8px 12px;
   }
   .story-container {
-    margin: 6px auto;
+    gap: 10px;
   }
   .story-main-card {
     flex-direction: column;
   }
   .story-image-section {
-    min-height: 200px;
+    min-height: 160px;
+    flex: 0 0 auto;
   }
   .story-content-section {
-    padding: 16px 14px;
+    padding: 14px 14px;
+    flex: 1 1 auto;
   }
   .story-footer-nav {
     flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    margin-top: 6px;
-    padding-bottom: 20px;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .story-dots-center {
+    justify-content: center;
+    order: -1;
   }
   .story-nav-actions {
     width: 100%;
@@ -297,9 +350,25 @@
   .story-prev-btn {
     width: 100%;
     min-height: 48px;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .story-image-section {
+    min-height: 130px;
+  }
+  .story-title { font-size: 1.15rem; }
+  .story-text { font-size: 0.92rem; }
+}
+
+/* Respect the home-indicator / gesture-bar safe area on notched phones so
+   the nav buttons are never trimmed by OS chrome. */
+@supports (padding: max(0px)) {
+  .story-wrap {
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
   }
 }

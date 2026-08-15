@@ -82,12 +82,15 @@ export default function SimulatePhase({ state, dispatch }) {
           ))}
         </div>
 
-        {/* Station Content Area */}
-        <div className="sim-station-area" role="tabpanel" key={s}>
-          {s === 0 && <PlaceValueManipulativesStation onComplete={() => handleStationComplete(0)} audioEnabled={state.audioEnabled} />}
-          {s === 1 && <PlaceValueShiftStation onComplete={() => handleStationComplete(1)} audioEnabled={state.audioEnabled} />}
-          {s === 2 && <ExpandedAccordionStation onComplete={() => handleStationComplete(2)} audioEnabled={state.audioEnabled} />}
-          {s === 3 && <NumberLineRoundStation onComplete={() => handleStationComplete(3)} audioEnabled={state.audioEnabled} />}
+        {/* Station Content Area — scrolls internally so it can never push the
+            footer buttons below the visible screen. */}
+        <div className="sim-scroll-body">
+          <div className="sim-station-area" role="tabpanel" key={s}>
+            {s === 0 && <PlaceValueManipulativesStation onComplete={() => handleStationComplete(0)} audioEnabled={state.audioEnabled} />}
+            {s === 1 && <PlaceValueShiftStation onComplete={() => handleStationComplete(1)} audioEnabled={state.audioEnabled} />}
+            {s === 2 && <ExpandedAccordionStation onComplete={() => handleStationComplete(2)} audioEnabled={state.audioEnabled} />}
+            {s === 3 && <NumberLineRoundStation onComplete={() => handleStationComplete(3)} audioEnabled={state.audioEnabled} />}
+          </div>
         </div>
 
         {/* Footer Navigation */}

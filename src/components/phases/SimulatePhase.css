@@ -1,13 +1,27 @@
 /* src/components/phases/SimulatePhase.css */
+/* .phase-content (the ancestor) is a column flexbox — giving .sim-wrap
+   flex: 1 1 auto + min-height: 0 hands it a real, definite height that
+   .sim-card can safely size against with max-height: 100%. Centering the
+   card is done with `margin: auto 0` on the card itself (NOT
+   `justify-content: center` on this wrap) — justify-content: center would
+   clip an over-tall card symmetrically off BOTH edges, pushing content
+   above scrollTop 0 where it can never be scrolled into view. margin:auto
+   safely resolves to 0 when the card is taller than available space, so it
+   always starts flush at the top and nothing is ever unreachable. */
 .sim-wrap {
   width: 100%;
-  min-height: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: 4px 14px 80px 14px;
+  padding: 8px 14px;
   box-sizing: border-box;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
 }
 
 .sim-card {
@@ -16,9 +30,13 @@
   padding: 14px 18px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   box-sizing: border-box;
   margin: auto 0;
+  /* Cap the card to the space .sim-wrap actually has. Anything taller
+     scrolls inside .sim-scroll-body instead of hiding the footer nav. */
+  max-height: 100%;
+  flex-shrink: 0;
 }
 
 .sim-tabs {
@@ -26,6 +44,7 @@
   grid-template-columns: repeat(4, 1fr);
   gap: 6px;
   width: 100%;
+  flex-shrink: 0;
 }
 
 .sim-tab {
@@ -44,6 +63,8 @@
   transition: var(--transition-fast);
   cursor: pointer;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .sim-tab:hover:not(:disabled) {
@@ -70,7 +91,28 @@
 
 .tab-icon {
   font-size: 1.05rem;
+  flex-shrink: 0;
 }
+
+.tab-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Scrollable middle region — the interactive lab content varies a lot in
+   height per station, so it scrolls internally rather than displacing the
+   footer nav. */
+.sim-scroll-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+.sim-scroll-body::-webkit-scrollbar { width: 4px; }
+.sim-scroll-body::-webkit-scrollbar-track { background: transparent; }
+.sim-scroll-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
 
 .sim-station-area {
   width: 100%;
@@ -85,12 +127,15 @@
   width: 100%;
   gap: 10px;
   flex-wrap: wrap;
+  flex-shrink: 0;
 }
 
 .sim-progress-dots {
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .sim-dot {
@@ -99,6 +144,7 @@
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.2);
   transition: all 0.3s ease;
+  flex-shrink: 0;
 }
 
 .sim-dot.active {
@@ -113,11 +159,11 @@
 
 @media (max-width: 768px) {
   .sim-wrap {
-    padding: 4px 10px 220px 10px; /* High scroll clearance for mobile */
+    padding: 6px 10px;
   }
   .sim-card {
     padding: 12px 10px;
-    margin: 4px auto;
+    gap: 8px;
   }
   .sim-tabs {
     grid-template-columns: repeat(2, 1fr);
@@ -129,8 +175,7 @@
   .sim-footer {
     flex-direction: column;
     align-items: stretch;
-    gap: 12px;
-    padding-bottom: 24px;
+    gap: 10px;
   }
   .sim-footer button {
     width: 100%;
@@ -141,7 +186,14 @@
     justify-content: center;
   }
   .sim-progress-dots {
-    justify-content: center;
     order: -1;
+  }
+}
+
+/* Respect the home-indicator / gesture-bar safe area on notched phones so
+   the footer buttons are never trimmed by OS chrome. */
+@supports (padding: max(0px)) {
+  .sim-wrap {
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
   }
 }

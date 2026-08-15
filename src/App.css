@@ -29,6 +29,15 @@
   box-sizing: border-box;
 }
 
+/* Story & Simulate manage their own internal scrolling and their nav
+   buttons are pinned in a fixed spot rather than relying on scroll-to-
+   reveal, so they don't need (and shouldn't inherit) the large bottom
+   scroll-clearance padding below — that padding would otherwise eat into
+   their available height and squeeze their content on short viewports. */
+.phase-content.phase-content--tight {
+  padding-bottom: 12px;
+}
+
 /* ─── Header & Navigation ────────────────────────────────────────────────── */
 .app-header {
   position: fixed;
@@ -118,6 +127,9 @@
     padding-top: 86px; /* Full clearance below navbar */
     padding-bottom: 220px; /* Generous extra scroll padding for mobile */
   }
+  .phase-content.phase-content--tight {
+    padding-bottom: 10px;
+  }
 }
 
 @media (max-width: 540px) {
@@ -141,6 +153,9 @@
     padding-top: 82px; /* Complete clearance below mobile navbar */
     padding-bottom: 260px; /* Large extra scroll area to easily access all buttons on any phone */
   }
+  .phase-content.phase-content--tight {
+    padding-bottom: 8px;
+  }
 }
 
 @media (max-width: 380px) {
@@ -159,5 +174,8 @@
   .phase-content {
     padding-top: 78px;
     padding-bottom: 280px;
+  }
+  .phase-content.phase-content--tight {
+    padding-bottom: 8px;
   }
 }

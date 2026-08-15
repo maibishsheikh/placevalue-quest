@@ -71,33 +71,35 @@ export default function StoryPhase({ state, dispatch }) {
           <span className="story-counter-text">{state.storyPanel + 1} / {totalPanels}</span>
         </div>
 
-        {/* Main Horizontal Story Card */}
-        <div className="story-main-card">
-          {/* Left: Complete Image Frame */}
-          <div className="story-image-section">
-            <StoryImage panel={panel} />
-          </div>
+        {/* Scrollable body — image + text scroll internally so the nav bar below never gets pushed off-screen */}
+        <div className="story-scroll-body">
+          <div className="story-main-card">
+            {/* Left: Complete Image Frame */}
+            <div className="story-image-section">
+              <StoryImage panel={panel} />
+            </div>
 
-          {/* Right: Story Content */}
-          <div className="story-content-section">
-            <h2 className="story-title">{panel.title}</h2>
-            <p className="story-text">{panel.text}</p>
+            {/* Right: Story Content */}
+            <div className="story-content-section">
+              <h2 className="story-title">{panel.title}</h2>
+              <p className="story-text">{panel.text}</p>
 
-            {panel.highlight && (
-              <div className="story-prompt-pill">
-                <span className="prompt-icon">💡</span>
-                <span className="prompt-text">{panel.highlight}</span>
-              </div>
-            )}
+              {panel.highlight && (
+                <div className="story-prompt-pill">
+                  <span className="prompt-icon">💡</span>
+                  <span className="prompt-text">{panel.highlight}</span>
+                </div>
+              )}
 
-            {/* Character Badge */}
-            <div className="story-character-badge">
-              <div className="character-avatar-circle">
-                <span className="character-emoji">{panel.characterEmoji || '🦉'}</span>
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <span className="character-name">{panel.character}</span>
-                <span className="character-role">{panel.characterRole}</span>
+              {/* Character Badge */}
+              <div className="story-character-badge">
+                <div className="character-avatar-circle">
+                  <span className="character-emoji">{panel.characterEmoji || '🦉'}</span>
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column' }}>
+                  <span className="character-name">{panel.character}</span>
+                  <span className="character-role">{panel.characterRole}</span>
+                </div>
               </div>
             </div>
           </div>

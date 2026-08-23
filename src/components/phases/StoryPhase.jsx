@@ -41,11 +41,35 @@ export default function StoryPhase({ state, dispatch }) {
   const totalPanels = STORY_PANELS.length;
   const isLastPanel = state.storyPanel >= totalPanels - 1;
 
+  // Preload all story images into browser cache
+  useEffect(() => {
+    STORY_PANELS.forEach((p) => {
+      const img = new Image();
+      img.src = `/assets/images/story_${p.panel}.png`;
+    });
+  }, []);
+
+  // Voice narration on panel change
   useEffect(() => {
     stopAll();
     const timer = setTimeout(() => narrate(storyNarration(state.storyPanel)), 300);
     return () => { clearTimeout(timer); stopAll(); };
   }, [state.storyPanel, narrate, stopAll]);
+
+  // Keyboard navigation support (ArrowRight / ArrowLeft)
+  useEffect(() => {
+    function handleKeyDown(e) {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        handleNext();
+      } else if (e.key === 'ArrowLeft' && state.storyPanel > 0) {
+        e.preventDefault();
+        handlePrev();
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [state.storyPanel, isLastPanel]);
 
   function handleNext() {
     stopAll();

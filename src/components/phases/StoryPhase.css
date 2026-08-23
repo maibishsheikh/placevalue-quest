@@ -1,14 +1,7 @@
 /* src/components/phases/StoryPhase.css */
 
-/* .phase-content (the ancestor) is a column flexbox — giving .story-wrap
-   flex: 1 1 auto + min-height: 0 hands it a real, definite height that
-   .story-container can safely size against with max-height: 100%.
-   Centering is done with `margin: auto 0` on the card itself (NOT
-   `justify-content: center` on this wrap) — justify-content: center would
-   clip an over-tall card symmetrically off BOTH edges, pushing content
-   above scrollTop 0 where it can never be scrolled into view. margin:auto
-   safely resolves to 0 when the card is taller than available space, so it
-   always starts flush at the top and nothing is ever unreachable. */
+/* .phase-content is a column flexbox — .story-wrap takes full available height.
+   Centering is done with `margin: auto 0` on .story-container so it never clips off-screen. */
 .story-wrap {
   width: 100%;
   flex: 1 1 auto;
@@ -17,7 +10,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: 10px 16px;
+  padding: 12px 24px;
   box-sizing: border-box;
   overflow-y: auto;
   overflow-x: hidden;
@@ -27,52 +20,54 @@
 
 .story-container {
   width: 100%;
-  max-width: 900px;
+  max-width: 1140px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   margin: auto 0;
-  /* Cap the card to the space .story-wrap actually has. Content that
-     doesn't fit scrolls inside .story-scroll-body instead of pushing the
-     nav bar off-screen. */
   max-height: 100%;
   flex-shrink: 0;
   box-sizing: border-box;
 }
 
+/* ─── Top Progress Bar Row ────────────────────────────────────────────────── */
 .story-progress-bar-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
   width: 100%;
   flex-shrink: 0;
+  padding: 0 4px;
 }
 
 .story-track {
   flex: 1;
-  height: 8px;
-  background: rgba(255, 255, 255, 0.15);
-  border-radius: 4px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
   overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4);
 }
 
 .story-fill {
   height: 100%;
-  background: linear-gradient(90deg, #fbb03b, #f59e0b);
-  border-radius: 4px;
-  transition: width 0.4s ease;
+  background: linear-gradient(90deg, #f59e0b 0%, #ec4899 100%);
+  border-radius: 6px;
+  transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.6);
 }
 
 .story-counter-text {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 0.95rem;
-  color: #fbbf24;
+  font-size: 1.05rem;
+  color: #fcd34d;
   white-space: nowrap;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
 
-/* Scrollable middle region — everything that can vary in height (image +
-   text) lives in here so it never displaces the nav bar. */
+/* ─── Scrollable Body Region ─────────────────────────────────────────────── */
 .story-scroll-body {
   flex: 1 1 auto;
   min-height: 0;
@@ -80,261 +75,337 @@
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-y: contain;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl, 20px);
 }
-.story-scroll-body::-webkit-scrollbar { width: 4px; }
+.story-scroll-body::-webkit-scrollbar { width: 6px; }
 .story-scroll-body::-webkit-scrollbar-track { background: transparent; }
-.story-scroll-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 4px; }
+.story-scroll-body::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 6px; }
 
+/* ─── Main Story Card ────────────────────────────────────────────────────── */
 .story-main-card {
-  background: rgba(26, 20, 68, 0.82);
-  border: 1.5px solid rgba(130, 110, 210, 0.25);
-  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, rgba(28, 22, 72, 0.88) 0%, rgba(16, 12, 44, 0.94) 100%);
+  border: 1.5px solid rgba(168, 85, 247, 0.35);
+  border-radius: var(--radius-xl, 22px);
   display: flex;
   overflow: hidden;
-  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 35px rgba(147, 51, 234, 0.18);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
+.story-main-card:hover {
+  border-color: rgba(168, 85, 247, 0.55);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6), 0 0 45px rgba(147, 51, 234, 0.28);
+}
+
+/* ─── Left: Story Image Section ──────────────────────────────────────────── */
 .story-image-section {
-  flex: 1.1;
-  min-height: 220px;
+  flex: 1.35;
+  min-height: 360px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.3);
+  background: radial-gradient(circle at center, rgba(30, 27, 75, 0.6) 0%, rgba(15, 13, 36, 0.95) 100%);
   position: relative;
   overflow: hidden;
+  border-right: 1.5px solid rgba(255, 255, 255, 0.08);
 }
 
 .story-image-container {
   width: 100%;
   height: 100%;
+  min-height: 360px;
   display: flex;
   align-items: center;
   justify-content: center;
+  position: relative;
+  overflow: hidden;
 }
 
 .story-full-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+  filter: brightness(1.02) contrast(1.04);
+}
+
+.story-main-card:hover .story-full-img {
+  transform: scale(1.025);
+}
+
+/* Subtle gradient vignette over image edges */
+.story-image-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 70%, rgba(16, 12, 44, 0.35) 100%),
+              radial-gradient(ellipse at center, transparent 75%, rgba(0,0,0,0.3) 100%);
 }
 
 .story-img-fallback {
   width: 100%;
   height: 100%;
-  min-height: 220px;
-  padding: 20px;
+  min-height: 360px;
+  padding: 28px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 8px;
+  gap: 12px;
   box-sizing: border-box;
 }
 
 .fallback-badge-chip {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 0.8rem;
-  background: rgba(255, 255, 255, 0.15);
-  padding: 4px 12px;
-  border-radius: 20px;
+  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 6px 16px;
+  border-radius: 24px;
   color: #fff;
+  letter-spacing: 0.3px;
 }
 
 .fallback-emoji {
-  font-size: 3.2rem;
-  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
+  font-size: 4rem;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.5));
 }
 
 .fallback-title {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.2rem;
+  font-size: 1.35rem;
   color: #fff;
 }
 
 .fallback-highlight {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   color: #fcd34d;
 }
 
 .fallback-prompt-hint {
   font-family: var(--font-body);
-  font-size: 0.72rem;
-  color: rgba(255, 255, 255, 0.45);
-  margin-top: 4px;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 6px;
 }
 
+/* ─── Right: Story Content Section ───────────────────────────────────────── */
 .story-content-section {
-  flex: 1.3;
+  flex: 1.15;
   min-width: 0;
-  padding: 20px 22px;
+  padding: 30px 34px;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  gap: 12px;
+  justify-content: center;
+  gap: 18px;
   text-align: left;
 }
 
 .story-title {
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 1.8vw + 0.4rem, 1.7rem);
-  font-weight: 800;
+  font-size: clamp(1.45rem, 2vw + 0.35rem, 2.05rem);
+  font-weight: 900;
   color: #fff;
+  line-height: 1.25;
+  letter-spacing: -0.3px;
+  background: linear-gradient(135deg, #ffffff 30%, #fef08a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
   overflow-wrap: break-word;
 }
 
 .story-text {
   font-family: var(--font-body);
-  font-size: clamp(0.98rem, 1.1vw + 0.35rem, 1.2rem);
+  font-size: clamp(1.05rem, 1.15vw + 0.35rem, 1.25rem);
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.9);
-  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.94);
+  line-height: 1.65;
   overflow-wrap: break-word;
 }
 
 .story-prompt-pill {
-  background: rgba(251, 176, 59, 0.15);
-  border: 1px solid rgba(251, 176, 59, 0.35);
-  border-radius: var(--radius-md);
-  padding: 8px 12px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.18) 0%, rgba(217, 119, 6, 0.12) 100%);
+  border: 1.5px solid rgba(251, 191, 36, 0.4);
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.14);
+  border-radius: var(--radius-lg, 14px);
+  padding: 12px 18px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.story-prompt-pill:hover {
+  border-color: rgba(251, 191, 36, 0.65);
+  transform: translateY(-1px);
 }
 
 .prompt-icon {
-  font-size: 1.15rem;
+  font-size: 1.35rem;
   flex-shrink: 0;
+  filter: drop-shadow(0 2px 6px rgba(245, 158, 11, 0.5));
 }
 
 .prompt-text {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.95rem;
-  color: #fcd34d;
+  font-size: 1.02rem;
+  color: #fde047;
+  line-height: 1.4;
   overflow-wrap: break-word;
 }
 
+/* ─── Character Badge ────────────────────────────────────────────────────── */
 .story-character-badge {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding-top: 6px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  gap: 14px;
+  padding-top: 14px;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.1);
+  margin-top: 2px;
 }
 
 .character-avatar-circle {
-  width: 40px;
-  height: 40px;
-  min-width: 40px;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
   border-radius: 50%;
-  background: radial-gradient(circle, #fcd34d 0%, #f59e0b 100%);
+  background: radial-gradient(circle, #fcd34d 0%, #f59e0b 80%, #d97706 100%);
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.6);
+  border: 2px solid rgba(255, 255, 255, 0.4);
 }
 
 .character-emoji {
-  font-size: 1.4rem;
+  font-size: 1.6rem;
+  line-height: 1;
 }
 
 .character-name {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 0.95rem;
-  color: #fff;
+  font-size: 1.05rem;
+  color: #ffffff;
 }
 
 .character-role {
   font-family: var(--font-body);
-  font-size: 0.76rem;
-  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #c4b5fd;
 }
 
-/* Nav bar — a normal flex-shrink:0 item that sits after the scroll body, so
-   it is always rendered right below the visible content and never needs to
-   be scrolled into view. */
+/* ─── Bottom Navigation Bar ──────────────────────────────────────────────── */
 .story-footer-nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  gap: 12px;
+  gap: 16px;
   flex-wrap: wrap;
   flex-shrink: 0;
-  padding-top: 4px;
+  padding-top: 6px;
 }
 
 .story-dots-center {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
 .story-nav-dot {
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
-  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.22);
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
   flex-shrink: 0;
 }
 
 .story-nav-dot.active {
-  width: 24px;
-  border-radius: 12px;
-  background: #f59e0b;
+  width: 32px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, #f59e0b, #f97316);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.6);
 }
 
 .story-nav-dot.done {
-  background: #22c55e;
+  background: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
 }
 
 .story-nav-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .story-next-btn,
 .story-prev-btn {
-  min-height: 44px;
-  padding: 10px 22px;
-  font-size: 1rem;
+  min-height: 48px;
+  padding: 12px 28px;
+  font-size: 1.06rem;
   font-weight: 800;
+  border-radius: var(--radius-md, 14px);
+  cursor: pointer;
+  transition: var(--transition-fast, all 0.2s ease);
 }
 
-@media (max-width: 768px) {
+.story-next-btn {
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35);
+}
+
+.story-next-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(245, 158, 11, 0.5);
+}
+
+.story-prev-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* ─── Responsive Media Queries ───────────────────────────────────────────── */
+@media (max-width: 900px) {
   .story-wrap {
-    padding: 8px 12px;
+    padding: 10px 16px;
   }
   .story-container {
-    gap: 10px;
+    gap: 12px;
+    max-width: 100%;
   }
   .story-main-card {
     flex-direction: column;
   }
   .story-image-section {
-    min-height: 160px;
+    min-height: 240px;
+    max-height: 320px;
     flex: 0 0 auto;
+    border-right: none;
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.08);
+  }
+  .story-image-container {
+    min-height: 240px;
   }
   .story-content-section {
-    padding: 14px 14px;
+    padding: 22px 22px;
     flex: 1 1 auto;
+    gap: 14px;
   }
   .story-footer-nav {
     flex-direction: column;
     align-items: stretch;
-    gap: 10px;
+    gap: 12px;
   }
   .story-dots-center {
     justify-content: center;
@@ -344,13 +415,13 @@
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
   }
   .story-next-btn,
   .story-prev-btn {
     width: 100%;
-    min-height: 48px;
-    font-size: 1.05rem;
+    min-height: 50px;
+    font-size: 1.1rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -359,16 +430,22 @@
 
 @media (max-width: 480px) {
   .story-image-section {
-    min-height: 130px;
+    min-height: 180px;
   }
-  .story-title { font-size: 1.15rem; }
-  .story-text { font-size: 0.92rem; }
+  .story-image-container {
+    min-height: 180px;
+  }
+  .story-content-section {
+    padding: 16px 16px;
+  }
+  .story-title { font-size: 1.25rem; }
+  .story-text { font-size: 0.98rem; line-height: 1.55; }
+  .story-prompt-pill { padding: 10px 14px; }
+  .prompt-text { font-size: 0.92rem; }
 }
 
-/* Respect the home-indicator / gesture-bar safe area on notched phones so
-   the nav buttons are never trimmed by OS chrome. */
 @supports (padding: max(0px)) {
   .story-wrap {
-    padding-bottom: max(10px, env(safe-area-inset-bottom));
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
   }
 }
